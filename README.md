@@ -1,6 +1,6 @@
 # Night Shift 404 — Containment Breach
 
-**Version 0.3 — survival-horror gameplay expansion**
+**Version 0.4 — seven-sector visual and atmosphere update**
 
 A free, original HTML5 / Canvas top-down horror game. Blackwell Research has suffered a containment breach. Collect three green power cells, survive roaming infected, defeat the Warden boss, and escape through the blue lift before the four-minute life-support timer runs out.
 
@@ -13,6 +13,11 @@ If GitHub Pages is enabled, updates on the `main` branch publish to this URL onc
 ## Features
 
 - 34 × 24 room-and-corridor laboratory map, tile collision and camera following
+- Seven sector-specific environmental palettes and corridor arrangements, one for each night
+- Reachability checks for power cells and evacuation lift in every night layout
+- Richer procedural floors, wall details, equipment surfaces and environmental stains
+- Animated vector characters with moving arms and legs, variant silhouettes and illustrated weapons
+- Drifting atmospheric fog, light pulses and improved low-light ambience
 - Movement, aiming, shooting, reload, ammunition, health and medical pickups
 - Dynamic flashlight visibility, mini-map, particle hits, screen shake and synthesized audio
 - Three infected variants: **walkers** (standard), **runners** (fast), **brutes** (slow, durable)
@@ -54,6 +59,6 @@ No build process is required: open `index.html` or host these two files as a sta
 
 ## Roadmap / platform readiness
 
-**Prototype, not a certified platform build.** Automated mock-DOM runtime smoke test passed for initialization, starting a shift and advancing the update/render loop; this does not replace testing in real desktop/mobile browsers.
+**Prototype, not a certified platform build.** A simulated Canvas runtime test completed initialization and multiple update/render cycles across all seven nights without throwing. The test is not equivalent to real desktop/mobile rendering, progression or gameplay QA.
 
-Future development: polished illustrated environments and enemy animations, more maps and narrative variety, optional accessibility settings, cross-device gameplay QA, difficulty balancing, proper performance profiling, audio polish, and dedicated builds using the current YouTube Playables and CrazyGames SDKs. Platform submission is subject to each provider's requirements and approvals.
+Future development: sprite art and animation polish beyond procedural drawings, original ambient audio assets, jump-scare sequences, narrative events, accessibility settings, real cross-device gameplay QA, difficulty balancing, performance profiling, and dedicated builds using the current YouTube Playables and CrazyGames SDKs. Platform submission is subject to each provider's requirements and approvals.
