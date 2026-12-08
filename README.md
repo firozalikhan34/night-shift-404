@@ -1,6 +1,6 @@
 # Night Shift 404 — Containment Breach
 
-**Version 0.7 — CrazyGames Basic Launch polishing and regression suite**
+**Version 0.8 — gradual difficulty, automatic objectives, and fresh-start controls**
 
 A free, original HTML5 / Canvas top-down horror game. Blackwell Research has suffered a containment breach. Collect three green power cells, survive roaming infected, defeat the Warden boss, and escape through the blue lift before the four-minute life-support timer runs out.
 
@@ -36,7 +36,9 @@ If GitHub Pages is enabled, updates on the `main` branch publish to this URL onc
 - Four electrically charged floor vents that pulse on and off
 - **Dash:** speed burst with a cooldown and stamina recovery
 - **Kill combo:** score multiplier for defeating infected rapidly
-- Seven increasingly difficult nights and local high-score / night progress saves
+- Seven increasingly difficult nights with measured enemy-speed, spawn count, hazard and objective progression, plus local high-score / night progress saves
+- Restart from Night 1 buttons in the menu, pause screen and results screen. This starts a fresh run without erasing unlocked nights.
+- Automatic cell collection on **every** night, with a short damage-protection window after collecting
 - Browser-only game: no external assets, network requests, or paid dependencies
 
 ## Controls
@@ -53,11 +55,11 @@ If GitHub Pages is enabled, updates on the `main` branch publish to this URL onc
 
 ## Game objective
 
-1. **Night 1 tutorial:** follow the green directional marker and collect **2 nearby power cells** automatically by approaching them. No boss or electrical floor hazards; fewer, slower enemies and extra health/ammo. Walk into the nearby exit to complete the level and unlock Night 2.
-2. **Night 2 onward:** explore the map and recover all **3 green power cells** (press USE / E near them).
+1. **Nights 1–2:** follow the green navigation marker, collect **2 nearby power cells automatically** simply by approaching, and walk into the closer exit. Slow walkers, no electrical floor traps and no boss. Night 2 has a modest increase from Night 1, not a sudden difficulty spike.
+2. **Night 3 onward:** collect three cells automatically by approaching them. Night 3 introduces a longer route and one electrical hazard, but still no boss. Warden boss appears only on Nights 4–7.
 3. Collect supplies, survive infected and avoid electrified floor vents on later nights.
-4. Defeat the Warden boss that spawns after collecting the third power cell on Nights 2–7.
-5. Reach the blue evacuation lift and press USE / E to finish later nights.
+4. Defeat the Warden boss after collecting the third cell on Nights 4–7. Ordinary enemies are temporarily cleared during the boss battle, which also grants 30 bonus health.
+5. Reach the blue evacuation lift to escape automatically when the objectives are complete (E / USE remains available).
 6. Advance through seven nights with increasing difficulty.
 
 ## Implementation
@@ -84,3 +86,8 @@ Future development: sprite art and animation polish beyond procedural drawings, 
 The game is being prepared for **CrazyGames Basic Launch**, not yet approved or published there. The SDK is optional at this stage and is not included. The runtime build contains exactly `index.html`, `game.js`, and `audio.js`, all using relative links with no external network dependencies. After successful main-branch GitHub Actions execution, download the artifact named `night-shift-404-crazygames-basic` from **Actions → Game smoke tests and Basic Launch package**. Extract the outer artifact ZIP if necessary; upload the inner `night-shift-404-crazygames-basic.zip` in the CrazyGames developer portal.
 
 A developer must still manually test the portal preview in Chrome, Edge, mobile devices and iframe sizes, validate full boss battles and presentation, and provide game cover images/videos. Passing smoke tests alone does not guarantee CrazyGames acceptance.
+
+
+## 0.8 QA
+
+GitHub Actions tests confirmed all seven night completions, automatic pickups, first-night restart without lost save progress, and routes to every mission cell and exit across seven map variations. These are automated runtime checks, not a substitute for real browser/mobile playtesting.
