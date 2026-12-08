@@ -14,6 +14,38 @@
 .notice{bottom:125px}
 @media(max-width:760px){:root{--hud-safe-height:190px}.top{min-height:76px}.objective{top:83px;max-width:calc(100vw - 24px);font-size:10px;padding:6px 8px}.mission-progress{top:142px}#pause{top:154px;right:12px}#brightness{top:154px;left:12px;right:auto}.notice{bottom:215px}}
 @media(max-width:380px){:root{--hud-safe-height:206px}.objective{top:86px}.mission-progress{top:146px}#pause,#brightness{top:166px}}
+
+/* CrazyGames Basic Launch quality pass */
+#resultText{white-space:pre-line}
+#resultScreen h2{color:#b7f7d5;text-shadow:0 0 20px #67d9a450}
+#resultScreen .primary{background:#a7373d}
+.top,.objective{user-select:none}
+button{transition:background-color .12s,border-color .12s,transform .12s}
+button:active{transform:scale(.97)}
+@media(max-height:580px) and (min-width:761px){
+ :root{--hud-safe-height:112px}
+ .top{min-height:45px;padding:6px 12px}
+ .brand{font-size:14px}
+ .sub{font-size:8px}
+ .objective{top:47px;padding:4px 9px;line-height:1.2;font-size:10px}
+ .mission-progress{top:95px}
+ #pause,#brightness{top:59px;padding:7px}
+ #brightness{right:76px}
+ .notice{bottom:70px}
+}
+@media(max-height:600px) and (max-width:760px){
+ :root{--hud-safe-height:155px}
+ .top{min-height:60px}
+ .objective{top:61px;font-size:9px;line-height:1.1}
+ .mission-progress{top:117px}
+ #pause,#brightness{top:126px;padding:6px;font-size:9px}
+ .pad{width:96px;height:96px;bottom:75px;left:13px}
+ .stick{left:29px;top:29px;width:36px;height:36px}
+ #fire{width:68px;height:68px;bottom:88px;right:15px}
+ #mobile .mAction{bottom:165px;right:15px}
+ #mobile .mReload{bottom:177px;left:117px}
+ #mobile .mDash{bottom:225px;left:117px}
+}
 </style></head>
 <body><canvas id="game" tabindex="0" aria-label="Night Shift 404 interactive survival horror game"></canvas>
 <div id="ui">
