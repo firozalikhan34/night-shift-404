@@ -25,5 +25,6 @@ function start(){if(!ensure())return;active=true;for(const x of drone)x.g.gain.s
 function stop(){active=false;if(!ctx)return;for(const x of drone)x.g.gain.setTargetAtTime(0,ctx.currentTime,.25);noiseGain.gain.setTargetAtTime(0,ctx.currentTime,.25)}
 function update(time,danger){if(!active||!enabled||!ctx)return;try{if(time-lastBeat>(danger?1.05:2.3)){lastBeat=time;if(danger)play('danger');else envelope(47,.15,.016,'sine',38)}if(time-lastCreak>9+((Math.sin(time)*.5+.5)*8)){lastCreak=time;play('creak')}const level=danger?.2:.12;noiseGain.gain.setTargetAtTime(level,ctx.currentTime,.5)}catch{}}
 function mute(flag){enabled=!flag;if(master)master.gain.setTargetAtTime(enabled?.3:0,ctx.currentTime,.06)}
-window.NightAudio={start,stop,play,update,mute};
+function resume(){if(ctx&&(ctx.state==='suspended'||ctx.state==='interrupted'))ctx.resume().catch(()=>{})}
+window.NightAudio={start,stop,play,update,mute,resume};
 })();
