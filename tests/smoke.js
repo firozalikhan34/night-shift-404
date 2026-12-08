@@ -25,7 +25,7 @@ for(let night=1;night<=7;night++){
  const S=host.__qa.S;
  assert.equal(S.night,night);
  assert.equal(S.cells.length,night<=2?2:3);
- assert(host.__qa.findPath(S.player.x,S.player.y,S.cells[0].x,S.cells[0].y).length>0);
+ for(const target of [...S.cells,S.exit])assert(host.__qa.findPath(S.player.x,S.player.y,target.x,target.y).length>0,'night '+night+' has unreachable objective');
  for(const cell of S.cells){S.player.x=cell.x;S.player.y=cell.y;host.__qa.update(.016);assert.equal(cell.taken,true,'automatic cell pickup must work on night '+night)}
  if(night>=4){host.__qa.update(.03);const boss=S.entities.find(e=>e.type==='boss');assert(boss,'boss must spawn on night '+night);S.bossDefeated=true;}else{assert.equal(S.bossDefeated,true,'early nights should not require boss')}
  S.player.x=S.exit.x;S.player.y=S.exit.y;host.__qa.update(.016);
