@@ -16,9 +16,24 @@ function menu(){setMode('menu');$('record').textContent='BEST SCORE: '+storeGet(
 function mapBuild(){const map=Array.from({length:ROWS},()=>Array(COLS).fill(0));for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(x===0||y===0||x===COLS-1||y===ROWS-1)map[y][x]=1}
 function wallV(x,y1,y2,gaps){for(let y=y1;y<=y2;y++)if(!gaps.includes(y))map[y][x]=1}
 function wallH(y,x1,x2,gaps){for(let x=x1;x<=x2;x++)if(!gaps.includes(x))map[y][x]=1}
-wallV(11,1,22,[4,5,12,13,19,20]);wallV(22,1,22,[3,4,10,11,17,18]);wallH(8,1,32,[6,7,15,16,25,26]);wallH(16,1,32,[4,5,14,15,28,29]);
+const variation=(S.night-1)%7;
+const shift=(v,amount,min,max)=>clamp(v+amount,min,max);
+const a=variation%3-1,b=Math.floor(variation/3)-1;
+wallV(11,1,22,[shift(4,a,2,6),shift(5,a,3,7),shift(12,b,10,14),shift(13,b,11,15),19,20]);
+wallV(22,1,22,[3,4,shift(10,a,8,12),shift(11,a,9,13),17,18]);
+wallH(8,1,32,[6,7,shift(15,b,13,17),shift(16,b,14,18),25,26]);
+wallH(16,1,32,[4,5,shift(14,a,12,16),shift(15,a,13,17),28,29]);
+// Each night changes the corridor arrangement while retaining multiple cross-wing entrances.
+if(variation%2===1)wallH(3,13,20,[16,17]);
+if(variation>=2)wallH(20,12,21,[15,16]);
+if(variation===4||variation===6)wallV(28,9,14,[11,12]);
 for(let y=2;y<22;y+=5)for(let x=3;x<32;x+=8){if(map[y][x]===0&&!(x<5&&y<5))map[y][x]=2}
-S.map=map;S.theme=THEMES[(S.night-1)%THEMES.length];S.roomLabel=S.theme.name}
+S.map=map;S.theme=THEMES[(S.night-1)%THEMES.length];S.roomLabel=S.theme.name;
+ const start=[3,3],critical=[[7,5],[17,12],[27,19],[31,21]];
+ // Guarantee a navigable floor route to every objective, regardless of the night layout.
+ const connected=()=>{const seen=new Set([start[1]*COLS+start[0]]),q=[start],dx=[1,-1,0,0],dy=[0,0,1,-1];for(let i=0;i<q.length;i++){const [x,y]=q[i];for(let j=0;j<4;j++){const nx=x+dx[j],ny=y+dy[j],id=ny*COLS+nx;if(nx<1||ny<1||nx>=COLS-1||ny>=ROWS-1||map[ny][nx]!==0||seen.has(id))continue;seen.add(id);q.push([nx,ny])}}return seen};
+ for(const [tx,ty] of critical){map[ty][tx]=0;let seen=connected();if(seen.has(ty*COLS+tx))continue;let x=tx,y=ty;for(let steps=0;steps<60&&!seen.has(y*COLS+x);steps++){const options=[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([nx,ny])=>nx>0&&nx<COLS-1&&ny>0&&ny<ROWS-1).sort((a,b)=>Math.abs(a[0]-start[0])+Math.abs(a[1]-start[1])-(Math.abs(b[0]-start[0])+Math.abs(b[1]-start[1])));[x,y]=options[0];map[y][x]=0;seen=connected()}}
+}
 function blocked(x,y,r=13){const pts=[[x-r,y-r],[x+r,y-r],[x-r,y+r],[x+r,y+r]];return pts.some(([xx,yy])=>{const gx=Math.floor(xx/TILE),gy=Math.floor(yy/TILE);return gy<0||gy>=ROWS||gx<0||gx>=COLS||S.map[gy][gx]!==0})}
 function move(obj,dx,dy,r){if(!blocked(obj.x+dx,obj.y,r))obj.x+=dx;if(!blocked(obj.x,obj.y+dy,r))obj.y+=dy}
 function spawnPoint(minDist=320){for(let i=0;i<80;i++){const x=(1+Math.floor(rand(0,COLS-2))+.5)*TILE,y=(1+Math.floor(rand(0,ROWS-2))+.5)*TILE,p={x,y};if(!blocked(x,y,19)&&dist(p,S.player)>minDist&&dist(p,S.exit)>90)return p}return {x:20.5*TILE,y:19.5*TILE}}
