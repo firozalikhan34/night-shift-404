@@ -1,6 +1,6 @@
 # Night Shift 404 — Containment Breach
 
-**Version 0.4 — seven-sector visual and atmosphere update**
+**Version 0.5 — beginner-friendly first night and visibility update**
 
 A free, original HTML5 / Canvas top-down horror game. Blackwell Research has suffered a containment breach. Collect three green power cells, survive roaming infected, defeat the Warden boss, and escape through the blue lift before the four-minute life-support timer runs out.
 
@@ -17,7 +17,9 @@ If GitHub Pages is enabled, updates on the `main` branch publish to this URL onc
 - Reachability checks for power cells and evacuation lift in every night layout
 - Richer procedural floors, wall details, equipment surfaces and environmental stains
 - Animated vector characters with moving arms and legs, variant silhouettes and illustrated weapons
-- Drifting atmospheric fog, light pulses and improved low-light ambience
+- Drifting atmospheric fog and light pulses, with a **much brighter default view** and adjustable LIGHT: BRIGHT / NORMAL / DARK control (saved locally)
+- Directional objective marker pointing toward the next cell, boss or exit
+- Night 1 has a 300-second time limit; later nights keep the normal 240-second time limit
 - Movement, aiming, shooting, reload, ammunition, health and medical pickups
 - Dynamic flashlight visibility, mini-map, particle hits, screen shake and synthesized audio
 - Three infected variants: **walkers** (standard), **runners** (fast), **brutes** (slow, durable)
@@ -42,11 +44,12 @@ If GitHub Pages is enabled, updates on the `main` branch publish to this URL onc
 
 ## Game objective
 
-1. Explore the map and recover all 3 green power cells (move close and press USE / E).
-2. Collect supplies, survive infected and avoid electrified floor vents.
-3. Defeat the Warden boss that spawns after collecting the third power cell.
-4. Reach the blue evacuation lift and press USE / E to finish the night.
-5. Advance through seven nights with increasing difficulty.
+1. **Night 1 tutorial:** follow the green directional marker and collect **2 nearby power cells** automatically by approaching them. No boss or electrical floor hazards; fewer, slower enemies and extra health/ammo. Walk into the nearby exit to complete the level and unlock Night 2.
+2. **Night 2 onward:** explore the map and recover all **3 green power cells** (press USE / E near them).
+3. Collect supplies, survive infected and avoid electrified floor vents on later nights.
+4. Defeat the Warden boss that spawns after collecting the third power cell on Nights 2–7.
+5. Reach the blue evacuation lift and press USE / E to finish later nights.
+6. Advance through seven nights with increasing difficulty.
 
 ## Implementation
 
@@ -59,6 +62,6 @@ No build process is required: open `index.html` or host these two files as a sta
 
 ## Roadmap / platform readiness
 
-**Prototype, not a certified platform build.** A simulated Canvas runtime test completed initialization and multiple update/render cycles across all seven nights without throwing. The test is not equivalent to real desktop/mobile rendering, progression or gameplay QA.
+**Prototype, not a certified platform build.** Simulated Canvas runtime tests completed across all seven nights. A targeted automated progression test confirmed Night 1 contains two cells, zero hazards and one initial zombie, allows automatic collection/escape, saves Night 2 as unlocked, and starts Night 2 with three cells and the boss requirement. Real browser/mobile usability and performance testing remain necessary.
 
 Future development: sprite art and animation polish beyond procedural drawings, original ambient audio assets, jump-scare sequences, narrative events, accessibility settings, real cross-device gameplay QA, difficulty balancing, performance profiling, and dedicated builds using the current YouTube Playables and CrazyGames SDKs. Platform submission is subject to each provider's requirements and approvals.
