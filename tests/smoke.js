@@ -11,7 +11,7 @@ const noop=()=>{},events={},els={};let seq=0,frame=()=>{};
 const gfx=new Proxy({createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop})},{get:(t,k)=>t[k]||noop,set:(t,k,v)=>(t[k]=v,true)});
 const canvas={width:0,height:0,getContext:()=>gfx,addEventListener:(name,fn)=>events['canvas_'+name]=fn,getBoundingClientRect:()=>({left:0,top:145,width:907,height:365})};
 function el(id){if(id==='game')return canvas;return els[id]||(els[id]={id,textContent:'',innerHTML:'',style:{},offsetWidth:100,classList:{add:noop,remove:noop,toggle:noop},append:noop,addEventListener:(n,f)=>events[id+'_'+n]=f,getBoundingClientRect:()=>({left:0,top:0,width:124,height:124}),setPointerCapture:noop,hasPointerCapture:()=>true})}
-const doc={getElementById:el,querySelectorAll:()=>[],createElement:()=>el('created'+seq++)};
+const doc={hidden:false,getElementById:el,querySelectorAll:()=>[],createElement:()=>el('created'+seq++),addEventListener:(name,fn)=>{events['document_'+name]=fn}};
 const saved={},storage={getItem:k=>saved[k]??null,setItem:(k,v)=>{saved[k]=v}};
 const host={NightAudio:{play:noop,start:noop,stop:noop,update:noop,mute:noop}};
 let source=fs.readFileSync('game.js','utf8');
