@@ -24,14 +24,15 @@ for(let night=1;night<=7;night++){
  for(let j=0;j<55;j++)frame((night*3500+j*16.667));
  const S=host.__qa.S;
  assert.equal(S.night,night);
- assert.equal(S.cells.length,night===1?2:3);
+ assert.equal(S.cells.length,night<=2?2:3);
  assert(host.__qa.findPath(S.player.x,S.player.y,S.cells[0].x,S.cells[0].y).length>0);
- for(const cell of S.cells){S.player.x=cell.x;S.player.y=cell.y;host.__qa.interact()}
- if(night>1){host.__qa.update(.03);const boss=S.entities.find(e=>e.type==='boss');assert(boss,'boss must spawn');S.bossDefeated=true;}
- S.player.x=S.exit.x;S.player.y=S.exit.y;host.__qa.interact();
+ for(const cell of S.cells){S.player.x=cell.x;S.player.y=cell.y;host.__qa.update(.016);assert.equal(cell.taken,true,'automatic cell pickup must work on night '+night)}
+ if(night>=4){host.__qa.update(.03);const boss=S.entities.find(e=>e.type==='boss');assert(boss,'boss must spawn on night '+night);S.bossDefeated=true;}else{assert.equal(S.bossDefeated,true,'early nights should not require boss')}
+ S.player.x=S.exit.x;S.player.y=S.exit.y;host.__qa.update(.016);
  assert.equal(S.mode,'finished','night '+night+' should be finishable');
  assert.equal(S.nextNight,night===7?1:night+1);
 }
+assert.equal(typeof el('restartFirst').onclick,'function');assert.equal(typeof el('pauseRestartFirst').onclick,'function');assert.equal(typeof el('resultRestartFirst').onclick,'function');el('restartFirst').onclick();assert.equal(host.__qa.S.night,1,'restart button should start Night 1');assert.equal(JSON.parse(saved['ns404-night']),7,'replaying must preserve unlocked progress');
 events.canvas_pointermove({clientX:400,clientY:300});
 assert.equal(host.__qa.S.pointer.y,155,'pointer must compensate for HUD canvas offset');
-console.log('PASS: all 7 night transitions, objectives, responsive canvas, mouse coordinates and JS syntax');
+console.log('PASS: all 7 night transitions, automatic cell pickup, gradual boss introduction, restart-from-1, canvas and mouse coordinates');
