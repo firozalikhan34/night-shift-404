@@ -1,0 +1,37 @@
+/* Night Shift 404 browserless regression checks. Run: node tests/smoke.js */
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+for(const file of ['game.js','audio.js'])new vm.Script(fs.readFileSync(file,'utf8'),{filename:file});
+const html=fs.readFileSync('index.html','utf8');
+assert.match(html,/\.\/audio\.js/);assert.match(html,/\.\/game\.js/);
+assert.match(html,/max-height:580px/);
+const noop=()=>{},events={},els={};let seq=0,frame=()=>{};
+const gfx=new Proxy({createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop})},{get:(t,k)=>t[k]||noop,set:(t,k,v)=>(t[k]=v,true)});
+const canvas={width:0,height:0,getContext:()=>gfx,addEventListener:(name,fn)=>events['canvas_'+name]=fn,getBoundingClientRect:()=>({left:0,top:145,width:907,height:365})};
+function el(id){if(id==='game')return canvas;return els[id]||(els[id]={id,textContent:'',innerHTML:'',style:{},offsetWidth:100,classList:{add:noop,remove:noop,toggle:noop},append:noop,addEventListener:(n,f)=>events[id+'_'+n]=f,getBoundingClientRect:()=>({left:0,top:0,width:124,height:124}),setPointerCapture:noop,hasPointerCapture:()=>true})}
+const doc={getElementById:el,querySelectorAll:()=>[],createElement:()=>el('created'+seq++)};
+const saved={},storage={getItem:k=>saved[k]??null,setItem:(k,v)=>{saved[k]=v}};
+const host={NightAudio:{play:noop,start:noop,stop:noop,update:noop,mute:noop}};
+let source=fs.readFileSync('game.js','utf8');
+source=source.replace('menu();requestAnimationFrame(loop);','window.__qa={S,start,update,interact,findPath};menu();requestAnimationFrame(loop);');
+const sandbox={document:doc,window:host,addEventListener:(name,fn)=>{events['global_'+name]=fn},requestAnimationFrame:fn=>frame=fn,innerWidth:907,innerHeight:510,devicePixelRatio:1,localStorage:storage,matchMedia:()=>({matches:false}),performance:{now:()=>3000},Math,JSON,Number,console,Set,Map};
+vm.runInNewContext(source,sandbox,{filename:'game.js'});
+assert.equal(canvas.width,907);assert.equal(canvas.height,365);
+for(let night=1;night<=7;night++){
+ host.__qa.start(night);
+ for(let j=0;j<55;j++)frame((night*3500+j*16.667));
+ const S=host.__qa.S;
+ assert.equal(S.night,night);
+ assert.equal(S.cells.length,night===1?2:3);
+ assert(host.__qa.findPath(S.player.x,S.player.y,S.cells[0].x,S.cells[0].y).length>0);
+ for(const cell of S.cells){S.player.x=cell.x;S.player.y=cell.y;host.__qa.interact()}
+ if(night>1){host.__qa.update(.03);const boss=S.entities.find(e=>e.type==='boss');assert(boss,'boss must spawn');S.bossDefeated=true;}
+ S.player.x=S.exit.x;S.player.y=S.exit.y;host.__qa.interact();
+ assert.equal(S.mode,'finished','night '+night+' should be finishable');
+ assert.equal(S.nextNight,night===7?1:night+1);
+}
+events.canvas_pointermove({clientX:400,clientY:300});
+assert.equal(host.__qa.S.pointer.y,155,'pointer must compensate for HUD canvas offset');
+console.log('PASS: all 7 night transitions, objectives, responsive canvas, mouse coordinates and JS syntax');
