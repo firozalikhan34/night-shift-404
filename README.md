@@ -2,7 +2,7 @@
 
 **Status: new vertical-slice prototype; not a CrazyGames submission.**
 
-The default game is now **Outbreak Survival**, an original top-down zombie survival and exploration mission built with Canvas and JavaScript. Unlike the previous automatic wave shooter, this mission requires movement, deliberate shooting, keycard discovery, unlocking an access door, and extraction. It is a first playable level, not a finished 3D commercial title.
+The default game is now **Outbreak Survival**, an original top-down zombie survival and exploration mission built with Canvas and JavaScript. Unlike the previous automatic wave shooter, this mission requires movement, deliberate shooting, keycard discovery, unlocking an access door, restoring emergency power, and extraction. It is a first playable level, not a finished 3D commercial title.
 
 ## Play
 
@@ -17,7 +17,8 @@ The default game is now **Outbreak Survival**, an original top-down zombie survi
 3. Eliminate the three entrance zombies. A green security keycard becomes collectible.
 4. Collect the keycard, walk to the locked central security door, then press E/USE.
 5. Survive the quarantine wing encounter with three differently behaving zombies.
-6. Reach the blue evacuation marker to complete the mission.
+6. Activate the emergency generator after clearing the quarantine wing.
+7. Reach the powered blue evacuation marker to complete the mission.
 
 The game has ammo, reloads, health pickups, damage reactions, a dash, temporary invulnerability after hits, bullets that stop at walls, and basic obstacle-aware zombie navigation. There is no forced multi-wave wait.
 
