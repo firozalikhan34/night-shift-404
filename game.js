@@ -71,7 +71,20 @@ function tileDraw(x,y,t){
  if(variant>.82&&variant<.86){ctx.fillStyle='#92c8ae21';ctx.fillRect(xx+3,yy+3,42,2);ctx.fillRect(xx+3,yy+43,42,2)}
  if(t===2){ctx.fillStyle='#0b1518';ctx.fillRect(xx+6,yy+8,36,33);ctx.fillStyle='#566b65';ctx.fillRect(xx+8,yy+9,32,27);ctx.fillStyle=theme.trim;ctx.fillRect(xx+10,yy+11,28,4);ctx.fillStyle='#090f10';ctx.fillRect(xx+13,yy+19,23,15);ctx.fillStyle='#92e7d2';ctx.globalAlpha=.75;ctx.fillRect(xx+16,yy+22,13,2);ctx.globalAlpha=1}
 }
+const actorSprites={};
+if(typeof Image!=='undefined')for(const name of ['guard','walker','runner','brute','boss']){
+ const sprite=new Image();sprite.decoding='async';sprite.src='./assets/'+name+'.svg';actorSprites[name]=sprite
+}
 function drawActor(x,y,angle,kind,phase=0,hit=false){
+ const sprite=actorSprites[kind==='player'?'guard':kind];
+ if(sprite&&sprite.complete&&sprite.naturalWidth){
+  const size=kind==='boss'?130:kind==='brute'?92:kind==='runner'?62:kind==='player'?76:72;
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+  const bob=Math.sin(phase*2)*(kind==='player'?1.4:1.7);
+  ctx.globalAlpha=hit?.72:1;
+  ctx.drawImage(sprite,-size/2,-size/2+bob,size,size);
+  ctx.restore();return
+ }
  const boss=kind==='boss',brute=kind==='brute',runner=kind==='runner',player=kind==='player';
  const scale=boss?1.9:brute?1.35:runner?.84:1;
  const suit=player?'#2c5771':boss?'#742c43':brute?'#687550':runner?'#8c8a48':'#537660';
