@@ -18,6 +18,7 @@ el('start').onclick();assert.equal(S.mode,'playing');assert.equal(S.zombies.leng
 for(let n=0;n<20;n++)frame(n*16.67);
 assert.equal(S.stage,0);
 assert.equal(q.door.open,false);
+const waypoint=q.pathStep({x:610,y:300},{x:180,y:470},16);assert(Number.isFinite(waypoint.x)&&Number.isFinite(waypoint.y),'route planning must return valid coordinates');
 assert.equal(S.player.hp,100);
 // Shooting: position player beside one zombie, allow reload and cooldown to pass
 const z=S.zombies[0];S.player.x=z.x-65;S.player.y=z.y;S.aimPoint={x:z.x,y:z.y};
