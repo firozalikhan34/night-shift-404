@@ -41,6 +41,7 @@ If GitHub Pages is enabled, updates on the `main` branch publish to this URL onc
 - Rebuilt procedural industrial scenery: detailed wall panels, electronic consoles, stained floors, conduit marks, extraction-light bars and enhanced pickups
 - Longer muzzle flashes, projectile tracers and stronger hit readability
 - Between-night **choose one upgrade**: +18 health, +9 weapon damage or +12 movement speed (stackable to five levels each). Run upgrades persist locally until Restart from Night 1.
+- Optional blue **security records** appear in the laboratory: collect them automatically to discover Blackwell incident lore and earn a +100-point reward; these are never required to finish a level.
 - Restart from Night 1 buttons in the menu, pause screen and results screen. This starts a fresh run without erasing unlocked nights.
 - Automatic cell collection on **every** night, with a short damage-protection window after collecting
 - Browser-only game: no external assets, network requests, or paid dependencies
@@ -99,6 +100,6 @@ GitHub Actions tests confirmed all seven night completions, automatic pickups, f
 
 ## CrazyGames rejection and 2.0 status
 
-CrazyGames rejected the first submitted build, citing **overall quality below their expectations**. The 2.0 work in this repository is a substantial-improvement track, **not yet a new submission**. The first milestone improves illustrated characters, feedback, industrial scenery and progression upgrades. It still requires actual gameplay QA in supported browsers, more distinct missions and environments, player retention testing, and visual quality review before attempting a new application. Passing the automated smoke suite does **not** imply CrazyGames certification.
+CrazyGames rejected the first submitted build, citing **overall quality below their expectations**. The 2.0 work in this repository is a substantial-improvement track, **not yet a new submission**. The current milestone improves five original SVG character illustrations, combat feedback, industrial scenery, optional discoverable story records, and choose-one upgrades after successful shifts. It still requires actual gameplay QA in supported browsers, more distinct missions and environments, player retention testing, and visual quality review before attempting a new application. Passing the automated smoke suite does **not** imply CrazyGames certification.
 
 After each successful shift, choose one upgrade before starting the next shift. Restart from Night 1 resets run upgrades but preserves the highest unlocked night.
