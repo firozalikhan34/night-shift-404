@@ -123,5 +123,6 @@ $('mute').onclick=()=>{S.sound=!S.sound;$('mute').textContent=S.sound?'SOUND ON'
 for(const btn of document.querySelectorAll('[data-upgrade]'))btn.onclick=()=>upgrade(btn.dataset.upgrade);
 $('best').textContent='PERSONAL BEST: '+S.best+' • FIVE-WAVE SURVIVAL CHALLENGE';
 fit();window.addEventListener('resize',fit);hud();requestAnimationFrame(loop);
+window.__nightShiftLoaded=true;
 window.__siegeQA={S,start,nextWave,spawn,shoot,update,upgrade,waveClear,finish,project,fit};
 })();
