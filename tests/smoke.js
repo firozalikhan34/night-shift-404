@@ -27,6 +27,9 @@ for(let night=1;night<=7;night++){
  const S=host.__qa.S;
  assert.equal(S.night,night);
  assert.equal(S.cells.length,night<=2?2:3);
+ assert(S.logs.length>0,'night '+night+' should include a discoverable record');
+ const record=S.logs[0];S.player.x=record.x;S.player.y=record.y;host.__qa.update(.016);
+ assert.equal(record.read,true,'record should be readable without blocking progression');
  if(night===2)assert.equal(S.player.hp,143,'armor upgrade must carry into Night 2');
  for(const target of [...S.cells,S.exit])assert(host.__qa.findPath(S.player.x,S.player.y,target.x,target.y).length>0,'night '+night+' has unreachable objective');
  for(const cell of S.cells){S.player.x=cell.x;S.player.y=cell.y;host.__qa.update(.016);assert.equal(cell.taken,true,'automatic cell pickup must work on night '+night)}
