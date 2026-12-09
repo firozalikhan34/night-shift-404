@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 for(const file of ['game.js','audio.js'])new vm.Script(fs.readFileSync(file,'utf8'),{filename:file});
-const html=fs.readFileSync('index.html','utf8');
+const html=fs.readFileSync('classic.html','utf8');
 assert.match(html,/\.\/audio\.js/);assert.match(html,/\.\/game\.js/);
 assert.match(html,/max-height:580px/);
 for(const name of ['guard','walker','runner','brute','boss'])assert(fs.existsSync('assets/'+name+'.svg'),'missing '+name+' illustrated sprite');
