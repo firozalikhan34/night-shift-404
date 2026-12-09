@@ -10,7 +10,7 @@ assert.match(html,/max-height:580px/);
 const noop=()=>{},events={},els={};let seq=0,frame=()=>{};
 const gfx=new Proxy({createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop})},{get:(t,k)=>t[k]||noop,set:(t,k,v)=>(t[k]=v,true)});
 const canvas={width:0,height:0,getContext:()=>gfx,addEventListener:(name,fn)=>events['canvas_'+name]=fn,getBoundingClientRect:()=>({left:0,top:145,width:907,height:365})};
-function el(id){if(id==='game')return canvas;return els[id]||(els[id]={id,textContent:'',innerHTML:'',style:{},offsetWidth:100,classList:{add:noop,remove:noop,toggle:noop},append:noop,addEventListener:(n,f)=>events[id+'_'+n]=f,getBoundingClientRect:()=>({left:0,top:0,width:124,height:124}),setPointerCapture:noop,hasPointerCapture:()=>true})}
+function el(id){if(id==='game')return canvas;return els[id]||(els[id]={id,textContent:'',innerHTML:'',style:{},offsetWidth:100,classList:{add:noop,remove:noop,toggle:noop},append:noop,querySelectorAll:()=>[],addEventListener:(n,f)=>events[id+'_'+n]=f,getBoundingClientRect:()=>({left:0,top:0,width:124,height:124}),setPointerCapture:noop,hasPointerCapture:()=>true})}
 const doc={hidden:false,getElementById:el,querySelectorAll:()=>[],createElement:()=>el('created'+seq++),addEventListener:(name,fn)=>{events['document_'+name]=fn}};
 const saved={},storage={getItem:k=>saved[k]??null,setItem:(k,v)=>{saved[k]=v}};
 const host={NightAudio:{play:noop,start:noop,stop:noop,update:noop,mute:noop}};
@@ -31,6 +31,7 @@ for(let night=1;night<=7;night++){
  S.player.x=S.exit.x;S.player.y=S.exit.y;host.__qa.update(.016);
  assert.equal(S.mode,'finished','night '+night+' should be finishable');
  assert.equal(S.nextNight,night===7?1:night+1);
+ if(night<7){assert.equal(el('upgradeChoices').classList!==undefined,true);if(night===1){el('upgradeArmor').onclick();assert.equal(S.perks.armor,1,'armor upgrade should apply')}}
 }
 assert.equal(typeof el('restartFirst').onclick,'function');assert.equal(typeof el('pauseRestartFirst').onclick,'function');assert.equal(typeof el('resultRestartFirst').onclick,'function');el('restartFirst').onclick();assert.equal(host.__qa.S.night,1,'restart button should start Night 1');assert.equal(JSON.parse(saved['ns404-night']),7,'replaying must preserve unlocked progress');
 events.canvas_pointermove({clientX:400,clientY:300});
