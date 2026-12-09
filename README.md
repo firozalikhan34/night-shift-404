@@ -1,65 +1,52 @@
-# NIGHT SHIFT 404 — LAST BARRICADE
+# Night Shift 404 — Outbreak Survival
 
-**Prototype milestone: 2.5D wave-defense redesign for CrazyGames feedback.**
+**Status: new vertical-slice prototype; not a CrazyGames submission.**
 
-The previous top-down Blackwell laboratory mode remains available at `classic.html`. The main `index.html` now opens **Last Barricade**, a different and original wave-defense mode influenced by the general quality expectations of modern browser zombie survival games.
+The default game is now **Outbreak Survival**, an original top-down zombie survival and exploration mission built with Canvas and JavaScript. Unlike the previous automatic wave shooter, this mission requires movement, deliberate shooting, keycard discovery, unlocking an access door, and extraction. It is a first playable level, not a finished 3D commercial title.
 
 ## Play
 
-https://firozalikhan34.github.io/night-shift-404/
+- New prototype: https://firozalikhan34.github.io/night-shift-404/
+- Preserved wave shooter: https://firozalikhan34.github.io/night-shift-404/barricade.html
+- Preserved laboratory mode: https://firozalikhan34.github.io/night-shift-404/classic.html
 
-The live GitHub Pages site loads the current default game once deployment finishes. Hard-refresh if an older version appears.
+## Mission 1: Security Breach
 
-## What's new — Last Barricade
+1. Use WASD/arrows or the on-screen mobile joystick to move.
+2. Aim with the mouse and click (or Space) to shoot zombies. Mobile FIRE has optional aim assistance.
+3. Eliminate the three entrance zombies. A green security keycard becomes collectible.
+4. Collect the keycard, walk to the locked central security door, then press E/USE.
+5. Survive the quarantine wing encounter with three differently behaving zombies.
+6. Reach the blue evacuation marker to complete the mission.
 
-- Pseudo-3D (2.5D) perspective road, original industrial scenery, procedural shadows, streetlights, sidewalk details and sandbag defense line.
-- Five escalating waves (6, 9, 13, 17, and 22 enemies) with walkers, runners, brutes and a final Warden boss.
-- A left/right movable security guard with accessible auto-aim and auto-fire; optionally point at an enemy to prioritize targets.
-- Responsive mouse, keyboard and touch controls.
-- Fast hit markers, glowing shots, tracer effects, animated enemies, credits per kill and clear defense health.
-- Between-wave choice of firepower, firing rate or barricade repairs.
-- Pause on window focus loss, victory/defeat screens and saved high score.
-- Procedurally synthesized sound with a mute control; no external services, accounts, ads or paid runtime tools.
-- Original gameplay and graphics implemented with Canvas 2D. This is a simulated depth view, **not an actual 3D engine**.
+The game has ammo, reloads, health pickups, damage reactions, a dash, temporary invulnerability after hits, bullets that stop at walls, and basic obstacle-aware zombie navigation. There is no forced multi-wave wait.
 
 ## Controls
 
-| Action | Desktop | Mobile |
+| Action | Desktop | Touch |
 |---|---|---|
-| Move | A / D or left/right arrows | Drag finger across the playfield |
-| Aim | Move mouse cursor to prioritize a target | Auto-aim |
-| Fire | Automatic while zombies are present; click or Space for an additional shot | Automatic; FIRE button for an additional shot |
+| Move | WASD or arrow keys | On-screen joystick |
+| Aim | Mouse | Auto-target nearest infected when FIRE is used |
+| Shoot | Left click or Space | FIRE button |
+| Reload | R | RELOAD |
+| Interact | E | USE |
+| Dash | Shift | DASH |
 | Pause | Esc or PAUSE | PAUSE |
-| Sound | SOUND ON/OFF | SOUND ON/OFF |
 
-## Main game files
+## Source
 
-- `index.html` — Last Barricade game UI and default entry point
-- `siege.js` — 2.5D perspective gameplay, waves, combat, rendering and progression
-- `audio.js` — original procedural sound synthesis
-- `classic.html` — original laboratory exploration mode
-- `game.js` and `assets/*.svg` — original laboratory game and sprites
-- `tests/siege-smoke.js` — Last Barricade gameplay regression tests
-- `tests/smoke.js` — original laboratory regression tests
+- `index.html`, `outbreak.js`: current vertical slice
+- `audio.js`: procedural sound engine
+- `assets/*.svg`: original guard/infected sprites
+- `barricade.html`, `siege.js`: preserved Last Barricade mode
+- `classic.html`, `game.js`: preserved laboratory mode
+- `tests/outbreak-smoke.js`: core mission and input regression tests
+- `tests/siege-smoke.js`, `tests/smoke.js`: regression tests for preserved games
 
-## Build and tests
+## Build
 
-No compilation needed. Open `index.html` in a local browser or serve the directory from a static web server.
+Open the game through GitHub Pages or a local static web server. GitHub Actions runs three tests and packages all three modes with their assets in a standalone ZIP. Do not upload this prototype as a new CrazyGames submission without human playtesting and further polish.
 
-Run from the repository root:
+## QA and next milestone
 
-```bash
-node --check siege.js
-node tests/siege-smoke.js
-node tests/smoke.js
-```
-
-GitHub Actions runs both suites and creates a zipped standalone build with both game modes. Download the newest `night-shift-404-crazygames-basic` artifact from the repository's Actions page. The actual game ZIP is inside the Actions artifact download.
-
-## CrazyGames status
-
-The earlier classic laboratory game was **rejected** because its overall quality did not yet meet CrazyGames expectations. Last Barricade is a substantial direction change, **not an approved or published game**.
-
-Before a new submission, test real desktop/mobile browsers, especially 907×510 and 800×450 viewports, verify combat feel and frame rate on low-end machines, balance actual player playthroughs, and review screenshots of the real in-game graphics. Package tests cannot guarantee approval. **Do not claim the game's cinematic cover represents real in-game 3D rendering.**
-
-This is original wave-defense gameplay; no copyrighted code or art from the games used as visual references is included.
+The original version was rejected by CrazyGames for overall quality. This new vertical slice addresses the repetitive shooting loop with exploration and interaction. **It remains Canvas-rendered pseudo-3D/top-down, not Three.js or real 3D rendering.** The game still needs polished animation, distinctive enemy behavior, deeper combat balance, responsive phone testing, real-player playtests, and artwork matching the actual game before resubmission. Passing automated checks does not prove that gameplay is fun or that CrazyGames will accept the game.
