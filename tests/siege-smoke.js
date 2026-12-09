@@ -23,7 +23,7 @@ assert.equal(S.mode,'playing');assert.equal(S.wave,1);
 assert.equal(S.spawnLeft,6);
 for(let i=0;i<210;i++)raf(i*16.67);
 assert(S.active.length>0,'zombie wave should spawn');
-const target=S.active[0];target.hp=1;
+const target=S.active[0];target.hp=1;S.shotClock=0;
 q.shoot();assert(S.kills>=1,'firing must defeat enemy');
 assert(S.coins>0,'kills must grant credits');
 S.active=[];S.spawnLeft=0;q.update(1);assert.equal(S.mode,'upgrade','completed wave should offer upgrades');
