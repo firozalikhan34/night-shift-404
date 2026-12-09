@@ -12,10 +12,24 @@
 </style></head><body>
 <canvas id="game" aria-label="2.5D zombie wave defense game"></canvas>
 <header id="hud"><div class="brand">NIGHT SHIFT <b>404</b><small>LAST BARRICADE</small></div><div class="stat" id="waveText">WAVE 1 / 5</div><div class="stat">DEFENSE<div id="healthBar"><span id="hpFill"></span></div></div><div class="stat">KILLS <strong id="kills">0</strong></div><div class="stat">COINS <strong class="amber" id="coins">0</strong></div><div id="hudSpacer"></div><button id="mute" aria-label="Toggle sound">SOUND ON</button><button id="pauseBtn" aria-label="Pause game">PAUSE</button></header>
-<div id="banner"></div><div id="damage"></div>
+<div id="bootError" role="alert" style="display:none;position:absolute;z-index:25;top:80px;left:50%;transform:translateX(-50%);padding:12px 16px;max-width:90vw;border-radius:8px;border:2px solid #ff7f87;background:#5a1724;color:white;font-weight:700;text-align:center"></div><div id="banner"></div><div id="damage"></div>
 <div id="bottom"><span id="hint">A/D OR ←/→ TO MOVE • AUTO-FIRE • MOVE CURSOR OR DRAG TO AIM</span><button id="shootBtn" aria-label="Fire weapon">FIRE</button></div>
 <div id="menu" class="overlay"><div class="panel"><div class="tag">BLACKWELL OUTBREAK / DEFENSE PROTOCOL</div><h1>NIGHT SHIFT <span>404</span></h1><h2>LAST BARRICADE</h2><p>The infected are advancing through Blackwell's evacuation road. Hold the last defense line, survive five zombie waves, collect credits, and upgrade your weapons between attacks. Every wave is tougher, but every victory makes you stronger.</p><div class="controlNote">MOVE: A / D or ← / → | AIM: mouse / touch | FIRE: automatic or press FIRE | PAUSE: Esc</div><div class="buttonRow"><button id="playBtn" class="primary">DEFEND THE LINE</button><button id="resetBtn">NEW RUN</button><button id="classicBtn">CLASSIC LAB MODE</button></div><p id="best" style="font-size:11px"></p></div></div>
 <div id="pauseScreen" class="overlay hidden"><div class="panel"><h2>SHIFT PAUSED</h2><p>Stay behind the barricade. Take out the infected before they break through.</p><div class="buttonRow"><button id="resumeBtn" class="primary">RESUME</button><button id="restartPause">RESTART RUN</button><button id="menuPause">MAIN MENU</button></div></div></div>
 <div id="upgradeScreen" class="overlay hidden"><div class="panel"><div class="tag">WAVE CLEAR / SURVIVOR SUPPLY DROP</div><h2>CHOOSE YOUR UPGRADE</h2><p id="upgradeInfo">Choose one reward to prepare for the next assault.</p><div class="upgradeGrid"><button data-upgrade="damage">⚡<b>POWER ROUNDS</b><small>+30% damage</small></button><button data-upgrade="rate">🎯<b>RAPID FIRE</b><small>+18% fire rate</small></button><button data-upgrade="repair">🛡️<b>REPAIR WALL</b><small>+30 defense HP</small></button></div></div></div>
 <div id="endScreen" class="overlay hidden"><div class="panel"><div class="tag">BLACKWELL INCIDENT REPORT</div><h2 id="endTitle">SHIFT COMPLETE</h2><p id="endInfo"></p><div class="buttonRow"><button id="againBtn" class="primary">PLAY AGAIN</button><button id="endMenuBtn">MAIN MENU</button></div></div></div>
-<script src="./audio.js"></script><script src="./siege.js"></script></body></html>
+<script>
+window.__nightShiftLoaded=false;
+window.__nightShiftBootError=function(reason){
+ const msg=document.getElementById('bootError');
+ if(msg){msg.textContent='GAME LOADING ERROR: '+reason+'. Refresh with Ctrl+Shift+R, or open the game in a new tab.';msg.style.display='block'}
+};
+window.addEventListener('error',function(e){
+ if(!window.__nightShiftLoaded)window.__nightShiftBootError(e.message||'JavaScript resource failed to load')
+});
+window.addEventListener('load',function(){
+ if(!window.__nightShiftLoaded)window.__nightShiftBootError('Game engine did not start')
+});
+</script>
+<script src="./audio.js?v=20261210a" onerror="window.__nightShiftBootError('Sound module could not load')"></script>
+<script src="./siege.js?v=20261210a" onerror="window.__nightShiftBootError('Gameplay script could not load')"></script></body></html>
