@@ -3,7 +3,7 @@
 (()=> {
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a),TAU=Math.PI*2,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const WORLD={w:1640,h:940},door={x:800,y:470,open:false},exit={x:1460,y:470},key={x:630,y:245,taken:false};
+const WORLD={w:1640,h:940},door={x:800,y:470,open:false},exit={x:1460,y:470},generator={x:1400,y:265,active:false},key={x:630,y:245,taken:false};
 const obstacles=[
 {x:265,y:188,w:230,h:42,type:'locker'},{x:250,y:705,w:255,h:45,type:'locker'},
 {x:415,y:365,w:132,h:60,type:'table'},{x:495,y:584,w:130,h:55,type:'table'},
@@ -41,16 +41,17 @@ function pathStep(from,to,r=16){
  return {x:(id%cols)*step+step/2,y:Math.floor(id/cols)*step+step/2}
 }
 function spawn(x,y,type='walker'){const hp=type==='brute'?95:type==='runner'?45:59;state.zombies.push({x,y,type,r:type==='brute'?22:16,hp,max:hp,speed:type==='runner'?83:type==='brute'?47:60,attack:0,flash:0,stagger:0,walk:rand(0,6),dead:false,pathTimer:0,waypoint:null})}
-function reset(){const p=state.player;Object.assign(p,{x:180,y:470,hp:100,ammo:12,reserve:60,reload:0,cooldown:0,invuln:0,dash:0,dashCD:0,aim:0,walk:0});door.open=false;key.taken=false;state.stage=0;state.spawnedSecond=false;state.kills=0;state.zombies=[];state.bullets=[];state.effects=[];state.items=[{x:355,y:600,type:'ammo',taken:false},{x:1125,y:630,type:'med',taken:false}];state.keys={};state.joy={x:0,y:0};state.firing=false;state.aimPoint=null;state.damageTint=0;state.mode='playing';spawn(465,280);spawn(585,490);spawn(610,660);panel(null);audioState();toast('SECURE THE ENTRANCE • 3 INFECTED',3);hud()}
-function getObjective(){if(state.kills<3)return 'Eliminate '+(3-state.kills)+' infected near the entrance';if(!key.taken)return 'Collect the glowing security keycard';if(!door.open)return 'Reach the security door and press E / USE';if(state.zombies.length)return 'Clear the quarantine wing • '+state.zombies.length+' remaining';return 'Reach the blue extraction marker'}
+function reset(){const p=state.player;Object.assign(p,{x:180,y:470,hp:100,ammo:12,reserve:60,reload:0,cooldown:0,invuln:0,dash:0,dashCD:0,aim:0,walk:0});door.open=false;key.taken=false;generator.active=false;state.stage=0;state.spawnedSecond=false;state.kills=0;state.zombies=[];state.bullets=[];state.effects=[];state.items=[{x:355,y:600,type:'ammo',taken:false},{x:1125,y:630,type:'med',taken:false}];state.keys={};state.joy={x:0,y:0};state.firing=false;state.aimPoint=null;state.damageTint=0;state.mode='playing';spawn(465,280);spawn(585,490);spawn(610,660);panel(null);audioState();toast('SECURE THE ENTRANCE • 3 INFECTED',3);hud()}
+function getObjective(){if(state.kills<3)return 'Eliminate '+(3-state.kills)+' infected near the entrance';if(!key.taken)return 'Collect the glowing security keycard';if(!door.open)return 'Reach the security door and press E / USE';if(state.zombies.length)return 'Clear the quarantine wing • '+state.zombies.length+' remaining';if(!generator.active)return 'Activate the emergency generator (E / USE)';return 'Reach the blue extraction marker'}
 function hud(){$('objective').textContent=getObjective();$('hp').textContent=Math.ceil(state.player.hp);$('ammo').textContent=state.player.ammo+'/'+state.player.reserve;$('kills').textContent=state.kills;$('healthFill').style.width=Math.max(0,state.player.hp)+'%';$('healthFill').style.background=state.player.hp<30?'#f36b76':'#6df5a0'}
 function finish(win){if(state.mode!=='playing')return;state.mode='finished';audioState();$('resultTitle').textContent=win?'EVACUATION COMPLETE':'MISSION FAILED';$('resultText').textContent=win?'Blackwell Wing A cleared. '+state.kills+' infected eliminated. Security restored and evacuation successful.':'The infected overran security. Eliminate threats, collect the keycard, unlock the door and escape.';panel('result');sound(win?'win':'fail')}
 function near(a,b,r){return dist(a,b)<r}
 function interact(){if(state.mode!=='playing')return;const p=state.player;if(state.kills>=3&&!key.taken&&near(p,key,60)){key.taken=true;toast('KEYCARD ACQUIRED • +100',2.3);sound('collect');hud();return}
 if(key.taken&&!door.open&&Math.hypot(p.x-door.x,p.y-door.y)<98){door.open=true;state.stage=2;toast('ACCESS GRANTED • QUARANTINE WING',2.7);sound('collect');if(!state.spawnedSecond){state.spawnedSecond=true;spawn(1120,300,'walker');spawn(1300,510,'runner');spawn(1150,690,'brute')}hud();return}
-if(door.open&&state.zombies.length===0&&near(p,exit,80)){finish(true);return}
+if(door.open&&state.zombies.length===0&&!generator.active&&near(p,generator,85)){generator.active=true;toast('EMERGENCY POWER ONLINE • EXTRACTION UNLOCKED',3);sound('collect');hud();return}
+if(door.open&&generator.active&&state.zombies.length===0&&near(p,exit,80)){finish(true);return}
 toast('FOLLOW THE OBJECTIVE MARKER',1.3)}
-function pickup(){const p=state.player;if(state.kills>=3&&!key.taken&&near(p,key,39))interact();for(const item of state.items)if(!item.taken&&near(p,item,43)){item.taken=true;if(item.type==='ammo'){p.reserve+=30;toast('+30 AMMO')}else{p.hp=Math.min(100,p.hp+35);toast('+35 HP')}sound('collect');hud()}if(door.open&&state.zombies.length===0&&near(p,exit,57))finish(true)}
+function pickup(){const p=state.player;if(state.kills>=3&&!key.taken&&near(p,key,39))interact();for(const item of state.items)if(!item.taken&&near(p,item,43)){item.taken=true;if(item.type==='ammo'){p.reserve+=30;toast('+30 AMMO')}else{p.hp=Math.min(100,p.hp+35);toast('+35 HP')}sound('collect');hud()}if(door.open&&generator.active&&state.zombies.length===0&&near(p,exit,57))finish(true)}
 function dash(){const p=state.player;if(p.dashCD>0||state.mode!=='playing')return;p.dash=.18;p.dashCD=1.7;p.invuln=.26;sound('step')}
 function reload(){const p=state.player;if(state.mode!=='playing'||p.reload>0||p.ammo===12||p.reserve<=0)return;p.reload=1;toast('RELOADING...',.8);sound('reload')}
 function nearest(){const p=state.player;let best=null,bestD=390;for(const z of state.zombies){const d=dist(z,p);if(d<bestD){bestD=d;best=z}}return best}
@@ -86,7 +87,9 @@ for(const r of obstacles){box(r.x+12,r.y+12,r.w,r.h,'#0a151c88');box(r.x,r.y,r.w
 if(!door.open){box(773,399,53,141,'#233943');for(let j=0;j<4;j++)box(778,410+j*33,43,24,'#647b7b');box(785,463,28,5,'#ce6e71')}
 else{box(765,398,6,145,'#66dcb9');box(829,398,6,145,'#66dcb9')}
 const glow=Math.sin(state.t*5)*.25+.75;ctx.save();ctx.globalAlpha=glow;
-circle(exit.x,exit.y,46,'#53d9fd29');ctx.strokeStyle='#7deafc';ctx.lineWidth=5;ctx.beginPath();ctx.arc(exit.x,exit.y,40,0,TAU);ctx.stroke();ctx.restore();ctx.textAlign='center';ctx.font='bold 16px monospace';ctx.fillStyle='#bcf7ff';ctx.fillText('EVACUATE',exit.x,exit.y-57);ctx.textAlign='left';
+circle(exit.x,exit.y,46,generator.active?'#53d9fd29':'#49617122');ctx.strokeStyle=generator.active?'#7deafc':'#6e9099';ctx.lineWidth=5;ctx.beginPath();ctx.arc(exit.x,exit.y,40,0,TAU);ctx.stroke();ctx.restore();ctx.textAlign='center';ctx.font='bold 16px monospace';ctx.fillStyle='#bcf7ff';ctx.fillText(generator.active?'EVACUATE':'OFFLINE',exit.x,exit.y-57);ctx.textAlign='left';
+// Power console: becomes the last interactive objective before extraction.
+ctx.save();ctx.translate(generator.x,generator.y);ctx.shadowColor=generator.active?'#78ffc2':'#eeb76e';ctx.shadowBlur=generator.active?22:14;box(-24,-20,48,40,'#1a2d35');ctx.shadowBlur=0;box(-19,-15,38,26,'#658591');box(-15,-11,30,19,generator.active?'#5df2a8':'#c6a35b');ctx.fillStyle='#102932';ctx.font='bold 9px monospace';ctx.textAlign='center';ctx.fillText(generator.active?'ONLINE':'POWER',0,2);ctx.restore();
 if(state.kills>=3&&!key.taken){ctx.save();ctx.shadowColor='#7cf2ca';ctx.shadowBlur=25;box(key.x-15,key.y-11,30,22,'#43cfaa');box(key.x-10,key.y-7,20,14,'#b6fbe4');ctx.restore()}
 for(const item of state.items)if(!item.taken){ctx.save();ctx.shadowColor=item.type==='med'?'#f57879':'#e5c679';ctx.shadowBlur=15;box(item.x-15,item.y-13,30,26,item.type==='med'?'#bd5264':'#b79a50');box(item.x-10,item.y-8,20,16,'#293b3d');ctx.fillStyle='#f3efda';ctx.font='bold 17px monospace';ctx.fillText(item.type==='med'?'+':'A',item.x-5,item.y+6);ctx.restore()}
 }
@@ -101,7 +104,7 @@ for(const z of state.zombies)actor(z,z.type);actor(p,'guard');
 for(const b of state.bullets){ctx.strokeStyle='#ffd58d';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(b.x-b.vx*.018,b.y-b.vy*.018);ctx.lineTo(b.x,b.y);ctx.stroke();circle(b.x,b.y,3,'#fff2b9')}
 for(const fx of state.effects){ctx.globalAlpha=Math.max(0,fx.life/fx.max);box(fx.x,fx.y,fx.size,fx.size,fx.color)}ctx.globalAlpha=1;
 // Directional guide to next objective, not a wall-clipping player arrow
-const target=state.kills<3?(nearest()||key):!key.taken?key:!door.open?door:state.zombies.length?(nearest()||exit):exit;
+const target=state.kills<3?(nearest()||key):!key.taken?key:!door.open?door:state.zombies.length?(nearest()||exit):!generator.active?generator:exit;
 if(target){const a=Math.atan2(target.y-p.y,target.x-p.x);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a);ctx.fillStyle='#99ffd2';ctx.globalAlpha=.87;ctx.beginPath();ctx.moveTo(56,0);ctx.lineTo(37,-9);ctx.lineTo(37,9);ctx.closePath();ctx.fill();ctx.restore()}
 ctx.restore();
 const fog=ctx.createRadialGradient(w/2,h/2,h*.16,w/2,h/2,Math.max(w,h)*.68);fog.addColorStop(0,'#00000000');fog.addColorStop(1,'#07131b70');box(0,0,w,h,fog);if(state.damageTint>0)box(0,0,w,h,'rgba(205,35,58,'+(state.damageTint*.7)+')')}
@@ -115,5 +118,5 @@ $('menuBack').onclick=()=>{state.mode='menu';panel('menu');audioState()};$('resu
 $('barricade').onclick=()=>{window.location.href='./barricade.html'};$('classic').onclick=()=>{window.location.href='./classic.html'};
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();state.aimPoint=null;state.firing=true;shoot()});$('fire').addEventListener('pointerup',()=>state.firing=false);$('reload').onclick=reload;$('use').onclick=interact;$('dash').onclick=dash;
 const stick=$('joystick'),knob=$('knob');function stickMove(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const l=Math.hypot(dx,dy),lim=r.width*.32;if(l>lim){dx*=lim/l;dy*=lim/l}state.joy={x:dx/lim,y:dy/lim};knob.style.transform='translate('+dx+'px,'+dy+'px)'}stick.addEventListener('pointerdown',e=>{stick.setPointerCapture(e.pointerId);stickMove(e)});stick.addEventListener('pointermove',e=>{if(e.buttons)stickMove(e)});function resetStick(){state.joy={x:0,y:0};knob.style.transform='translate(0,0)'}stick.addEventListener('pointerup',resetStick);stick.addEventListener('pointercancel',resetStick);
-fit();window.addEventListener('resize',fit);hud();requestAnimationFrame(loop);window.__outbreakReady=true;window.__outbreakQA={state,reset,spawn,shoot,update,interact,finish,door,key,move,blocked,pathStep,hud};
+fit();window.addEventListener('resize',fit);hud();requestAnimationFrame(loop);window.__outbreakReady=true;window.__outbreakQA={state,reset,spawn,shoot,update,interact,finish,door,key,generator,move,blocked,pathStep,hud};
 })();
