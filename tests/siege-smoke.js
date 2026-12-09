@@ -1,7 +1,7 @@
 /* Original Last Barricade regression tests — run node tests/siege-smoke.js */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const source=fs.readFileSync('siege.js','utf8'),html=fs.readFileSync('index.html','utf8');
+const source=fs.readFileSync('siege.js','utf8'),html=fs.readFileSync('barricade.html','utf8');
 new vm.Script(source,{filename:'siege.js'});
 assert.match(html,/\.\/siege\.js/);assert.match(html,/data-upgrade="damage"/);assert.match(html,/CLASSIC LAB MODE/);
 const calls=[],no=()=>{},listeners={};
