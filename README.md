@@ -1,6 +1,6 @@
 # Night Shift 404 — Containment Breach
 
-**Version 0.8 — gradual difficulty, automatic objectives, and fresh-start controls**
+**Version 2.0 development — first visual and progression milestone (not a release candidate)**
 
 A free, original HTML5 / Canvas top-down horror game. Blackwell Research has suffered a containment breach. Collect three green power cells, survive roaming infected, defeat the Warden boss, and escape through the blue lift before the four-minute life-support timer runs out.
 
@@ -37,6 +37,10 @@ If GitHub Pages is enabled, updates on the `main` branch publish to this URL onc
 - **Dash:** speed burst with a cooldown and stamina recovery
 - **Kill combo:** score multiplier for defeating infected rapidly
 - Seven increasingly difficult nights with measured enemy-speed, spawn count, hazard and objective progression, plus local high-score / night progress saves
+- Five new original transparent SVG top-down character sprites (guard, walker, runner, brute, Warden boss) with procedural fallback if an image cannot load
+- Rebuilt procedural industrial scenery: detailed wall panels, electronic consoles, stained floors, conduit marks, extraction-light bars and enhanced pickups
+- Longer muzzle flashes, projectile tracers and stronger hit readability
+- Between-night **choose one upgrade**: +18 health, +9 weapon damage or +12 movement speed (stackable to five levels each). Run upgrades persist locally until Restart from Night 1.
 - Restart from Night 1 buttons in the menu, pause screen and results screen. This starts a fresh run without erasing unlocked nights.
 - Automatic cell collection on **every** night, with a short damage-protection window after collecting
 - Browser-only game: no external assets, network requests, or paid dependencies
@@ -83,7 +87,7 @@ Future development: sprite art and animation polish beyond procedural drawings, 
 
 ## CrazyGames Basic Launch candidate
 
-The game is being prepared for **CrazyGames Basic Launch**, not yet approved or published there. The SDK is optional at this stage and is not included. The runtime build contains exactly `index.html`, `game.js`, and `audio.js`, all using relative links with no external network dependencies. After successful main-branch GitHub Actions execution, download the artifact named `night-shift-404-crazygames-basic` from **Actions → Game smoke tests and Basic Launch package**. Extract the outer artifact ZIP if necessary; upload the inner `night-shift-404-crazygames-basic.zip` in the CrazyGames developer portal.
+The game is being prepared for **CrazyGames Basic Launch**, not yet approved or published there. The SDK is optional at this stage and is not included. The runtime build contains `index.html`, `game.js`, `audio.js`, and five `assets/*.svg` files using relative links with no external network dependencies. After successful main-branch GitHub Actions execution, download the artifact named `night-shift-404-crazygames-basic` from **Actions → Game smoke tests and Basic Launch package**. Extract the outer artifact ZIP if necessary; upload the inner `night-shift-404-crazygames-basic.zip` in the CrazyGames developer portal.
 
 A developer must still manually test the portal preview in Chrome, Edge, mobile devices and iframe sizes, validate full boss battles and presentation, and provide game cover images/videos. Passing smoke tests alone does not guarantee CrazyGames acceptance.
 
@@ -91,3 +95,10 @@ A developer must still manually test the portal preview in Chrome, Edge, mobile 
 ## 0.8 QA
 
 GitHub Actions tests confirmed all seven night completions, automatic pickups, first-night restart without lost save progress, and routes to every mission cell and exit across seven map variations. These are automated runtime checks, not a substitute for real browser/mobile playtesting.
+
+
+## CrazyGames rejection and 2.0 status
+
+CrazyGames rejected the first submitted build, citing **overall quality below their expectations**. The 2.0 work in this repository is a substantial-improvement track, **not yet a new submission**. The first milestone improves illustrated characters, feedback, industrial scenery and progression upgrades. It still requires actual gameplay QA in supported browsers, more distinct missions and environments, player retention testing, and visual quality review before attempting a new application. Passing the automated smoke suite does **not** imply CrazyGames certification.
+
+After each successful shift, choose one upgrade before starting the next shift. Restart from Night 1 resets run upgrades but preserves the highest unlocked night.
