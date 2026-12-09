@@ -25,7 +25,7 @@ function target(){if(!S.active.length)return null;let best=null,score=Infinity;
  for(const e of S.active){const p=project(e.x,e.z);const aim=activePointer;const s=aim?Math.hypot(p.x-aim.x,p.y-aim.y)*(e.z>.12?1:.9):Math.abs(p.x-(W/2+S.playerX*W*.28))*.3-e.z*140;
  if(s<score){score=s;best=e}}return best}
 function burst(x,y,col,n=7){for(let i=0;i<n;i++)S.sparks.push({x,y,vx:rand(-115,115),vy:rand(-155,65),life:rand(.2,.55),max:.55,color:col,size:rand(1.7,4)})}
-function shoot(){if(S.mode!=='playing')return;const z=target();if(!z)return;const p=project(z.x,z.z),from={x:W/2+S.playerX*W*.28+10,y:H*.85};
+function shoot(){if(S.mode!=='playing'||S.shotClock>0)return;const z=target();if(!z)return;const p=project(z.x,z.z),from={x:W/2+S.playerX*W*.28+10,y:H*.85};
  S.tracers.push({x1:from.x,y1:from.y,x2:p.x,y2:p.y,life:.12});S.shotClock=S.interval;S.flash=.09;audio('shot');
  const dmg=S.damage*(z.type==='brute'?.85:1);z.hp-=dmg;z.hit=.16;z.stagger=.07;
  burst(p.x,p.y-H*.05*p.scale,'#79dcfc',5);
