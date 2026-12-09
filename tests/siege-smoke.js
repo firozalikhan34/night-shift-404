@@ -18,6 +18,7 @@ let raf=no;const ctx={document:doc,window:win,localStorage:storage,requestAnimat
 const q=win.__siegeQA,S=q.S;
 assert(canvas.width===907&&canvas.height===442,'Canvas should fit iframe');
 assert.equal(S.mode,'menu');
+assert.equal(win.__nightShiftLoaded,true,'the gameplay startup ready signal must be set');
 el('playBtn').onclick();
 assert.equal(S.mode,'playing');assert.equal(S.wave,1);
 assert.equal(S.spawnLeft,6);
