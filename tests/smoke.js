@@ -7,6 +7,8 @@ for(const file of ['game.js','audio.js'])new vm.Script(fs.readFileSync(file,'utf
 const html=fs.readFileSync('index.html','utf8');
 assert.match(html,/\.\/audio\.js/);assert.match(html,/\.\/game\.js/);
 assert.match(html,/max-height:580px/);
+for(const name of ['guard','walker','runner','brute','boss'])assert(fs.existsSync('assets/'+name+'.svg'),'missing '+name+' illustrated sprite');
+assert.match(html,/upgradeChoices/,'upgrade selection should exist');
 const noop=()=>{},events={},els={};let seq=0,frame=()=>{};
 const gfx=new Proxy({createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop})},{get:(t,k)=>t[k]||noop,set:(t,k,v)=>(t[k]=v,true)});
 const canvas={width:0,height:0,getContext:()=>gfx,addEventListener:(name,fn)=>events['canvas_'+name]=fn,getBoundingClientRect:()=>({left:0,top:145,width:907,height:365})};
@@ -25,6 +27,7 @@ for(let night=1;night<=7;night++){
  const S=host.__qa.S;
  assert.equal(S.night,night);
  assert.equal(S.cells.length,night<=2?2:3);
+ if(night===2)assert.equal(S.player.hp,143,'armor upgrade must carry into Night 2');
  for(const target of [...S.cells,S.exit])assert(host.__qa.findPath(S.player.x,S.player.y,target.x,target.y).length>0,'night '+night+' has unreachable objective');
  for(const cell of S.cells){S.player.x=cell.x;S.player.y=cell.y;host.__qa.update(.016);assert.equal(cell.taken,true,'automatic cell pickup must work on night '+night)}
  if(night>=4){host.__qa.update(.03);const boss=S.entities.find(e=>e.type==='boss');assert(boss,'boss must spawn on night '+night);S.bossDefeated=true;}else{assert.equal(S.bossDefeated,true,'early nights should not require boss')}
